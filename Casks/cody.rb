@@ -1,6 +1,6 @@
 cask "cody" do
-  version "0.1.0"
-  sha256 "1496765cac5074d694bdf7ab7507dbf90fd12cb07eeb5f3969d070305ebcbb22"
+  version "0.1.1"
+  sha256 "a807e528b1d511ac1cdf1f16a7b7042d3d897215a5b797e0cc3e37ce91ee8108"
 
   url "https://github.com/ASCtheone/homebrew-cody/releases/download/v#{version}/cody-#{version}-arm64.zip"
   name "cødy"
