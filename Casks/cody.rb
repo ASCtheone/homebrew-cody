@@ -8,14 +8,15 @@ cask "cody" do
   homepage "https://github.com/ASCtheone/homebrew-cody"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on :macos
 
   app "cødy.app"
   binary "#{appdir}/cødy.app/Contents/MacOS/cody"
 
   # Not notarized yet: clear the quarantine flag so macOS opens the ad-hoc-signed app.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/cødy.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args:           ["-dr", "com.apple.quarantine", "{{appdir}}/cødy.app"],
+                          writable_paths: ["{{appdir}}/cødy.app"]
   end
 
   zap trash: "~/Library/Application Support/cody"
