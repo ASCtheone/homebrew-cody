@@ -1,6 +1,6 @@
 cask "cody" do
-  version "0.1.1"
-  sha256 "a807e528b1d511ac1cdf1f16a7b7042d3d897215a5b797e0cc3e37ce91ee8108"
+  version "0.2.0"
+  sha256 "aa9d4f587ae132d63d2e32dfc9424455d324b031e373cb2eb5dab2d1ab203623"
 
   url "https://github.com/ASCtheone/homebrew-cody/releases/download/v#{version}/cody-#{version}-arm64.zip"
   name "cødy"
@@ -13,7 +13,6 @@ cask "cody" do
   app "cødy.app"
   binary "#{appdir}/cødy.app/Contents/MacOS/cody"
 
-  # Not notarized yet: clear the quarantine flag so macOS opens the ad-hoc-signed app.
   postflight_steps do
     run "/usr/bin/xattr", args:           ["-dr", "com.apple.quarantine", "{{appdir}}/cødy.app"],
                           writable_paths: ["{{appdir}}/cødy.app"]
